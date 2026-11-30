@@ -28,6 +28,8 @@ def test_add_coupon_reply_success():
     assert "星巴克" in reply
     assert "2026-07-09" in reply
     assert len(d.list_coupons()) == 1
+    # 唯一碼要是 hashtag,/all 清單點 #code 才搜得到這則回覆
+    assert f"#{d.list_coupons()[0].code}" in reply
 
 
 def test_add_coupon_reply_bad_format():

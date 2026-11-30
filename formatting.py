@@ -10,7 +10,7 @@ def format_list(coupons: list[Coupon], today: date) -> str:
     lines = []
     for c in coupons:
         if is_expired(c.expiry_date, today):
-            lines.append(f"❌ {c.expiry_date} (已過期) {c.description}  {c.code}")
+            lines.append(f"❌ {c.expiry_date} (已過期) {c.description}  #{c.code}")
         else:
-            lines.append(f"📅 {c.expiry_date}  {c.description}  {c.code}")
+            lines.append(f"📅 {c.expiry_date}  {c.description}  #{c.code}")
     return "\n".join(lines)

@@ -41,7 +41,7 @@ async def add_coupon_reply(
     except ParseError:
         return _FORMAT_HINT
     code = database.add_coupon(file_id, description, expiry, now_iso)
-    return f"✅ 已新增 {code}\n{description}\n到期日 {expiry}"
+    return f"✅ 已新增 #{code}\n{description}\n到期日 {expiry}"
 
 
 async def list_reply(database: Database, today: date) -> str:
@@ -97,7 +97,8 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     reply = await add_coupon_reply(
         database, photo.file_id, update.message.caption, datetime.now(_TZ).isoformat()
     )
-    await update.message.reply_text(reply)
+    # 引用原照片:從 /all 點 #code 搜到這則回覆後,再點引用框就回到照片
+    await update.message.reply_text(reply, do_quote=True)
 
 
 async def handle_list(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

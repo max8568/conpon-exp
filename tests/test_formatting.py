@@ -19,5 +19,5 @@ def test_future_and_expired_lines():
     ]
     out = format_list(coupons, date(2026, 7, 2))
     lines = out.splitlines()
-    assert lines[0] == "❌ 2026-06-30 (已過期) 麥當勞  c1x8"
-    assert lines[1] == "📅 2026-07-09  星巴克  a3f9"
+    assert lines[0] == "❌ 2026-06-30 (已過期) 麥當勞  #c1x8"
+    assert lines[1] == "📅 2026-07-09  星巴克  #a3f9"
